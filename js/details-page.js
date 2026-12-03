@@ -10,6 +10,7 @@ const crumbCurrent = requireElement('#bc-current');
 const crumbCategory = requireElement('#bc-category');
 const feedback = requireElement('#feedback');
 const feedbackId = requireElement('#feedback-exercise-id');
+const backBottom = requireElement('#back-bottom');
 
 const rawId = new URLSearchParams(window.location.search).get('id');
 const item = findExercise(exercises, rawId);
@@ -20,6 +21,7 @@ if (item === null) {
   renderNotFound(container, notFoundTemplate, rawId);
   document.title = buildPageTitle('Позицію не знайдено');
   feedback.hidden = true;
+  backBottom.hidden = true;   // у повідомленні вже є посилання на каталог
 } else {
   renderDetails(container, item, detailsTemplate);
   document.title = buildPageTitle(item.title);
