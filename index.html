@@ -20,6 +20,7 @@
         <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
       </ul>
     </nav>
+    <p class="site-header__favorites" id="favorites-counter" aria-live="polite">У вибраному 0 вправ</p>
     <form class="site-header__search search" action="index.html" method="get" role="search">
       <label class="search__label" for="site-search">Пошук вправи</label>
       <input class="search__input form__control" type="search" id="site-search" name="q" placeholder="Наприклад, присідання">
@@ -116,12 +117,17 @@
               <p class="card__status"></p>
             </div>
             <div class="card__more">
-              <p class="card__desc"><strong>Опис техніки:</strong> <span class="card__value"></span></p>
+              <p class="card__desc" hidden><strong>Опис техніки:</strong> <span class="card__value"></span></p>
             </div>
             <p class="card__date"><strong>Дата затвердження:</strong> <time datetime=""></time></p>
             <div class="card__footer">
               <p class="card__reps"><strong>Рекомендований обсяг:</strong> <data value=""></data></p>
               <p class="card__level"><strong>Рівень складності:</strong> <span class="card__value"></span></p>
+              <div class="card__actions">
+                <a class="card__details" href="details.html">Детальніше<span class="visually-hidden"> про вправу «<span class="card__sr-title"></span>»</span></a>
+                <button class="card__action" type="button" data-action="favorite" aria-pressed="false">У вибране<span class="visually-hidden">: <span class="card__sr-title"></span></span></button>
+                <button class="card__action" type="button" data-action="toggle-description" aria-expanded="false" aria-controls=""><span class="card__action-label">Показати опис</span><span class="visually-hidden">: <span class="card__sr-title"></span></span></button>
+              </div>
             </div>
           </article>
         </li>

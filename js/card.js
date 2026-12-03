@@ -44,5 +44,15 @@ export function createCard(item, template) {
   level.classList.add(`card__level--${item.difficulty}`);
   level.querySelector('.card__value').textContent = DIFFICULTY_LABELS[item.difficulty];
 
+  // Опис схований атрибутом hidden; aria-controls пов'язує кнопку з ним через унікальний id
+  const description = card.querySelector('.card__desc');
+  description.id = `description-${item.id}`;
+  card.querySelector('[data-action="toggle-description"]').setAttribute('aria-controls', description.id);
+
+  card.querySelector('.card__details').href = detailsUrl;
+  for (const hint of card.querySelectorAll('.card__sr-title')) {
+    hint.textContent = item.title;
+  }
+
   return fragment.firstElementChild;
 }
