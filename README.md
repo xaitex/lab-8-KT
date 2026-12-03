@@ -1,7 +1,7 @@
 # Силовий Атлет — каталог силових вправ
 
 Навчальний проєкт з дисципліни «Клієнтські технології вебпрограмування» (СумДУ, група ІН-42).
-Варіант 8 «Тренування та вправи». Лабораторна робота № 7 «Компонування сторінок засобами CSS Grid».
+Варіант 8 «Тренування та вправи». Лабораторна робота № 8 «Динамічні сторінки на JavaScript: рендер каталогу з даних і обробка дій користувача».
 
 ## Сторінки
 
@@ -15,20 +15,7 @@
 
 ## Словник полів моделі вправи
 
-Ці назви використовуються без змін в атрибутах `name`, у валідації JavaScript, в інтерфейсі TypeScript і в ключах JSON для API.
-
-| `name` | Поле | Тип даних | Елемент керування | Обмеження |
-|---|---|---|---|---|
-| `id` | Ідентифікатор | number | `input type="hidden"` | лише у формі редагування |
-| `title` | Назва вправи | string | `input type="text"` | `required`, `minlength="3"`, `maxlength="80"` |
-| `code` | Код вправи | string | `input type="text"` | `required`, `pattern="[A-Z]{2}-[0-9]{3}"` (напр. `SQ-001`) |
-| `category` | Група м'язів | enum: `legs`, `chest`, `back`, `shoulders`, `core` | `select` | `required`, перший пункт порожній |
-| `difficulty` | Рівень складності | enum: `beginner`, `intermediate`, `advanced` | `input type="radio"` | `required` (група) |
-| `reps` | Обсяг повторень за тренування | integer | `input type="number"` | `required`, `min="1"`, `max="200"`, `step="1"` |
-| `addedAt` | Дата затвердження в програмі | date (ISO 8601) | `input type="date"` | `required`, `min="2024-01-01"`, `max="2027-12-31"` |
-| `image` | Зображення | file | `input type="file"` | `accept="image/avif,image/webp,image/jpeg,image/png"` |
-| `description` | Опис техніки | string | `textarea` | `minlength="20"`, `maxlength="1000"` |
-| `isBase` | Базова змагальна вправа | boolean | `input type="checkbox"` | `value="true"`; невідмічений прапорець не надсилається |
+Повний словник разом із полями, доданими в ЛР8, - у файлі [`docs/model.md`](docs/model.md).
 
 ## Поля форми відгуку та запису на тренування
 
