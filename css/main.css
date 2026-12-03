@@ -1477,6 +1477,51 @@
   }
 }
 
+/* ---------- Динамічний каталог (ЛР8): нові частини картки та стани ---------- */
+@layer components {
+  /* Опис лежить в обгортці .card__more: обгортка завжди займає свій рядок підсітки,
+     навіть коли опис схований, тож решта частин картки не зсувається */
+  .card__more > p {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .card__more > p strong {
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+
+  /* Позначка стану: текст + маркер (не лише колір) */
+  .card__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-level-1);
+  }
+
+  .card__status::before {
+    content: "●";
+  }
+
+  /* Недоступна вправа: пунктирна рамка й приглушене тло, позначка «□» */
+  .card[data-available="false"] {
+    background-color: var(--color-bg);
+    outline: 2px dashed var(--color-border);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+
+  .card[data-available="false"] .card__status {
+    color: var(--color-error);
+  }
+
+  .card[data-available="false"] .card__status::before {
+    content: "□";
+  }
+}
+
 /* ---------- Утиліти ---------- */
 @layer utilities {
   /* Текст доступний для читачів екрана, але прихований візуально */

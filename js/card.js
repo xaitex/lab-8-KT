@@ -1,0 +1,48 @@
+import { CATEGORY_LABELS, DIFFICULTY_LABELS } from './data.js';
+import { buildDetailsUrl, buildImageUrl } from './format.js';
+
+// Створює елемент картки з об'єкта даних за шаблоном і повертає його, нікуди не вставляючи.
+// Дані виводяться лише через textContent, атрибути й властивості.
+export function createCard(item, template) {
+  const fragment = template.content.cloneNode(true);
+  const card = fragment.querySelector('.card');
+  const detailsUrl = buildDetailsUrl(item.id);
+
+  card.id = `exercise-${item.id}`;
+  card.dataset.id = String(item.id);
+  card.dataset.available = String(item.available);
+
+  const link = card.querySelector('.card__link');
+  link.href = detailsUrl;
+  link.textContent = item.title;
+
+  const image = card.querySelector('.card__image');
+  image.src = buildImageUrl(item.image, 400);
+  image.srcset = `${buildImageUrl(item.image, 400)} 400w, ${buildImageUrl(item.image, 800)} 800w`;
+  image.alt = item.imageAlt;
+
+  const category = card.querySelector('.card__category');
+  category.dataset.category = item.category;
+  category.querySelector('.card__value').textContent = CATEGORY_LABELS[item.category];
+
+  const type = card.querySelector('.card__type data');
+  type.value = String(item.isBase);
+  type.textContent = item.isBase ? 'Базова змагальна вправа' : 'Допоміжна силова вправа';
+
+  card.querySelector('.card__status').textContent = item.available ? 'Доступна в програмі' : 'Тимчасово недоступна';
+  card.querySelector('.card__desc .card__value').textContent = item.description;
+
+  const date = card.querySelector('.card__date time');
+  date.dateTime = item.addedAt;
+  date.textContent = item.addedAt;
+
+  const reps = card.querySelector('.card__reps data');
+  reps.value = String(item.reps);
+  reps.textContent = `${item.reps} (${item.sets}×${item.reps / item.sets})`;
+
+  const level = card.querySelector('.card__level');
+  level.classList.add(`card__level--${item.difficulty}`);
+  level.querySelector('.card__value').textContent = DIFFICULTY_LABELS[item.difficulty];
+
+  return fragment.firstElementChild;
+}
