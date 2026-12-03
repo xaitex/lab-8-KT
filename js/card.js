@@ -1,5 +1,5 @@
 import { CATEGORY_LABELS, DIFFICULTY_LABELS } from './data.js';
-import { buildDetailsUrl, buildImageUrl } from './format.js';
+import { buildDetailsUrl, buildImageUrl, formatDate, formatReps } from './format.js';
 
 // Створює елемент картки з об'єкта даних за шаблоном і повертає його, нікуди не вставляючи.
 // Дані виводяться лише через textContent, атрибути й властивості.
@@ -34,11 +34,11 @@ export function createCard(item, template) {
 
   const date = card.querySelector('.card__date time');
   date.dateTime = item.addedAt;
-  date.textContent = item.addedAt;
+  date.textContent = formatDate(item.addedAt);
 
   const reps = card.querySelector('.card__reps data');
   reps.value = String(item.reps);
-  reps.textContent = `${item.reps} (${item.sets}×${item.reps / item.sets})`;
+  reps.textContent = formatReps(item.reps, item.sets);
 
   const level = card.querySelector('.card__level');
   level.classList.add(`card__level--${item.difficulty}`);
